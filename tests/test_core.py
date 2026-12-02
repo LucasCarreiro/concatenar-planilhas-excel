@@ -135,7 +135,7 @@ class TestWriteOutput:
         sheet = load_workbook(output)["Merged"]
         assert sheet.freeze_panes == "A2"
         assert sheet.auto_filter.ref == "A1:B3"
-        assert pd.read_excel(output)["quantity"].tolist() == [1, 2]
+        assert pd.read_excel(output, engine="openpyxl")["quantity"].tolist() == [1, 2]
 
     def test_csv_keeps_accents_readable_in_excel(self, tmp_path: Path) -> None:
         output = core.write_output(pd.DataFrame({"city": ["São Luís"]}), tmp_path / "out.csv")

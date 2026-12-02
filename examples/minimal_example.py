@@ -26,9 +26,10 @@ sheet = 0
 output = "merged_minimal.xlsx"
 
 # Read each file into a table (pandas calls it a DataFrame) and keep them in a list.
+# engine="openpyxl" names the library that opens .xlsx files.
 tables = []
 for file in files:
-    table = pd.read_excel(file, sheet_name=sheet)
+    table = pd.read_excel(file, sheet_name=sheet, engine="openpyxl")
     tables.append(table)
 
 # Stack the tables on top of each other. Columns are matched by their header,

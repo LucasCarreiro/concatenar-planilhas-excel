@@ -23,11 +23,12 @@ def test_merges_a_folder_and_ignores_previous_output(tmp_path: Path) -> None:
     output = folder / "merged.xlsx"
 
     assert main([str(folder), "-o", str(output), "--add-source"]) == 0
-    assert pd.read_excel(output)["source_file"].tolist() == ["day_1.xlsx", "day_2.xlsx"]
+    merged = pd.read_excel(output, engine="openpyxl")
+    assert merged["source_file"].tolist() == ["day_1.xlsx", "day_2.xlsx"]
 
     # Running again must not merge the previous output back in.
     assert main([str(folder), "-o", str(output)]) == 0
-    assert len(pd.read_excel(output)) == 2
+    assert len(pd.read_excel(output, engine="openpyxl")) == 2
 
 
 def test_mixes_xls_and_xlsx_into_csv(tmp_path: Path, legacy_xls: Path) -> None:
@@ -42,10 +43,10 @@ def test_reads_named_and_all_sheets(tmp_path: Path) -> None:
     output = tmp_path / "out.xlsx"
 
     assert main([str(source), "--sheet", "B", "-o", str(output)]) == 0
-    assert len(pd.read_excel(output)) == 2
+    assert len(pd.read_excel(output, engine="openpyxl")) == 2
 
     assert main([str(source), "--all-sheets", "-o", str(output)]) == 0
-    assert len(pd.read_excel(output)) == 3
+    assert len(pd.read_excel(output, engine="openpyxl")) == 3
 
 
 def test_adds_xlsx_extension(tmp_path: Path) -> None:

@@ -93,7 +93,7 @@ def read_spreadsheet(
         SheetNotFoundError: ``sheet`` isn't in the workbook.
     """
     path = Path(path)
-    with pd.ExcelFile(path) as workbook:
+    with pd.ExcelFile(path, engine=_engine_for(path)) as workbook:
         sheet_names = [str(name) for name in workbook.sheet_names]
         if all_sheets:
             names = sheet_names
@@ -106,7 +106,7 @@ def read_spreadsheet(
             names = [sheet]
         else:
             names = sheet_names[:1]
-        return [Table(path, name, workbook.parse(name)) for name in names]
+        return [Table(path, name, pd.read_excel(workbook, sheet_name=name)) for name in names]
 
 
 def merge_tables(tables: Sequence[Table], *, add_source: bool = False) -> pd.DataFrame:
@@ -171,6 +171,12 @@ def write_output(data: pd.DataFrame, output: str | Path) -> Path:
         _format_sheet(writer.sheets["Merged"], data)
     output.write_bytes(buffer.getvalue())
     return output
+
+
+def _engine_for(path: Path) -> str:
+    """Pick the reader explicitly so results don't change with pandas' defaults."""
+    # calamine reads legacy .xls files; openpyxl handles .xlsx and .xlsm.
+    return "calamine" if path.suffix.lower() == ".xls" else "openpyxl"
 
 
 def _expand(item: str | Path, *, recursive: bool) -> list[Path]:

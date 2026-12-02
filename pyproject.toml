@@ -12,9 +12,9 @@ license-files = ["LICENSE"]
 authors = [{ name = "Lucas Carreiro", email = "lucassousacarreiro@gmail.com" }]
 requires-python = ">=3.10"
 dependencies = [
-    "pandas>=2.0",
+    "pandas>=2.2",
     "openpyxl>=3.1",
-    "xlrd>=2.0",
+    "python-calamine>=0.2",
 ]
 keywords = ["excel", "spreadsheet", "xlsx", "merge", "concatenate", "pandas", "automation", "cli"]
 classifiers = [

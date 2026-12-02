@@ -24,7 +24,7 @@ tool and Python library.
 - `.xlsx` output with a frozen header row, filters and sized columns.
 - `.csv` output (UTF-8 with BOM, so Excel shows accented characters correctly).
 - Clear error when the data exceeds Excel's row limit.
-- Support for legacy `.xls` workbooks.
+- Support for legacy `.xls` workbooks (read with the fast `calamine` engine).
 - Typed Python API: `find_spreadsheets`, `read_spreadsheet`, `merge_tables`, `write_output`.
 - Test suite, type checking, linting and CI on Linux, Windows and macOS.
 
