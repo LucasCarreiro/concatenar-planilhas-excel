@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Spreadsheets usually hold real business data: keep them out of the repo.
+*.xlsx
+*.XLSX
+*.xlsm
+*.xls
+*.XLS
+*.csv
+~$*
+examples/sample_data/
+
+# Small test fixtures are the exception.
+!tests/fixtures/*
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
