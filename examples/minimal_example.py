@@ -1,7 +1,7 @@
 # The simplest possible version of the merge, explained line by line.
 #
-# Use this file to learn how it works. For real work, use merge_spreadsheets.py,
-# which finds the files for you and handles the edge cases.
+# Use this file to learn how it works. For real work, use the excel-merge
+# command, which finds the files for you and handles the edge cases.
 #
 # How to run it (from the project folder):
 #   pip install pandas openpyxl

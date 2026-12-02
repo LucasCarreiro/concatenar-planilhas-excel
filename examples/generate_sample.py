@@ -2,7 +2,7 @@
 
 Usage:
     python examples/generate_sample.py
-    python merge_spreadsheets.py examples/sample_data --add-source
+    excel-merge examples/sample_data --add-source
 """
 
 from __future__ import annotations
